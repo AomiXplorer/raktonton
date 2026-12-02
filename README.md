@@ -34,6 +34,10 @@ Variabel yang berguna:
 
 Skrip hanya mengunduh yang belum ada, jadi aman dijalankan berulang untuk pembaruan.
 
+## Pembaruan otomatis
+
+File `refresh-workflow.yml` di root repo adalah workflow GitHub Actions yang menjalankan scrape tiap 4 jam. Salin isinya ke `.github/workflows/refresh.yml` lewat web GitHub (Add file > Create new file) supaya aktif. Token yang dipakai sekarang belum punya izin `workflow`, jadi file itu belum bisa dipasang lewat API.
+
 ## Catatan
 
 Video tidak disimpan di repo ini. Halaman tonton memuat iframe dari server penyedia aslinya. Metadata dan embed milik Samehadaku.

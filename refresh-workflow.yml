@@ -1,0 +1,34 @@
+# Simpan file ini sebagai .github/workflows/refresh.yml lewat web GitHub
+# (tombol Add file > Create new file, tempel path itu, lalu tempel isi ini).
+name: refresh
+
+on:
+  schedule:
+    - cron: '0 */4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/build-data.js
+        env:
+          BROWSER_POOL: '3'
+          BUILD_CONCURRENCY: '5'
+          LATEST_PAGES: '3'
+      - run: |
+          git config user.name "raktonton-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add docs/data
+          git diff --quiet && git diff --staged --quiet || git commit -m "refresh data $(date -u +%F_%H:%M)"
+          git push
